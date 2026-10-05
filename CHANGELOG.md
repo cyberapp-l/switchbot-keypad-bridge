@@ -9,6 +9,10 @@ It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 
 ## [Unreleased]
 
+_Nothing yet._
+
+## [1.1.0] - 2026-10-05
+
 ### Added
 
 - **`switchbot-keypad-bridge-wt32-eth01-remote.yaml`** — a ready-to-use WT32-ETH01
@@ -87,5 +91,6 @@ project it was forked from.
   advertising for the attempt, retry, log the NimBLE `rc`, close the link
   cleanly) so an idle keypad is reachable.
 
-[Unreleased]: https://github.com/cyberapp-l/switchbot-keypad-bridge/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/cyberapp-l/switchbot-keypad-bridge/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/cyberapp-l/switchbot-keypad-bridge/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/cyberapp-l/switchbot-keypad-bridge/releases/tag/v1.0.0

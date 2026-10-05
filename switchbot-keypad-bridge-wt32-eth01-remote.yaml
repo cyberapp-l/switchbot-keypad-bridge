@@ -20,7 +20,7 @@ esphome:
   # together with the CHANGELOG (see the top of CHANGELOG.md).
   project:
     name: cyberapp-l.switchbot-keypad-bridge
-    version: "1.0.0"
+    version: "1.1.0"
 
 esp32:
   board: esp32dev            # WT32-ETH01 is a plain ESP32-WROOM-32
