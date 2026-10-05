@@ -9,7 +9,13 @@ It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 
 ## [Unreleased]
 
-_Nothing yet._
+### Changed
+
+- **Disable the ESP32 brownout detector in the WT32-ETH01 configs**
+  (`CONFIG_ESP_BROWNOUT_DET: "n"`). The board's boot current spike (Ethernet PHY
+  + BLE) browns out on a marginal 5V supply, resetting mid-boot so ESP-IDF rolls
+  the OTA back and a new build never sticks. A solid supply + short thick cable
+  is the real fix; this lets it boot through the dip in the meantime.
 
 ## [1.1.0] - 2026-10-05
 

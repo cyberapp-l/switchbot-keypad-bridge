@@ -23,6 +23,14 @@ esp32:
   board: esp32dev            # WT32-ETH01 is a plain ESP32-WROOM-32
   framework:
     type: esp-idf            # required: PSA crypto, NimBLE, esp_http_server
+    sdkconfig_options:
+      # The WT32-ETH01 (Ethernet PHY + BLE) draws a big current spike at boot.
+      # On a marginal 5V supply/cable the voltage sags, the brownout detector
+      # resets the device mid-boot, and ESP-IDF rolls the OTA back — so a new
+      # build never sticks. Disabling the detector lets it boot through the dip.
+      # The real fix is a solid 5V/1A+ supply and a short, thick cable; this is
+      # a pragmatic workaround for a board that otherwise runs fine.
+      CONFIG_ESP_BROWNOUT_DET: "n"
 
 # The component ships in this repo. Using the LOCAL copy means your fork's
 # changes take effect immediately, without pushing to GitHub first. To pull
