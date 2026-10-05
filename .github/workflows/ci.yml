@@ -28,6 +28,14 @@ jobs:
       - name: Byte-compile the ESPHome codegen module
         run: python -m py_compile components/switchbot_keypad_bridge/__init__.py
 
+  lock-session-tests:
+    name: Lock session unit tests (C++)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build + run the encrypted-session state-machine tests
+        run: sh tests/run_lock_session_tests.sh
+
   compile-firmware:
     name: Compile firmware (ESP-IDF, local component)
     runs-on: ubuntu-latest

@@ -16,6 +16,20 @@ It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
   (`external_components: github://…`), so there's no `components/` folder to copy
   onto the ESPHome instance. Paste it into the dashboard; you maintain only this
   file plus `secrets.yaml`.
+- **Lock-session unit tests run in CI** (`tests/`, ported from upstream) — a
+  standalone C++ harness that exercises the encrypted-session state machine on
+  every push.
+
+### Changed
+
+- **Transactional IV rotation + Fast Unlock hand-off** — ported the upstream
+  `lock_session` (and `lock_protocol`) rewrite: IV rotation is now atomic
+  (active/pending/retired generations), and a credential unlock **or lock**
+  pressed during a Keypad Vision Fast Unlock IV hand-off is accepted under the
+  predecessor IV instead of being dropped (upstream #28 + #40). Also recognises
+  the **palm/hand-vein** unlock method, and rejects unlock frames with an
+  unknown credential byte instead of surfacing them as "unknown". BLE reconnects
+  now preserve the negotiated IV (`reset_transport`).
 
 ## [1.0.0] - 2026-09-17
 

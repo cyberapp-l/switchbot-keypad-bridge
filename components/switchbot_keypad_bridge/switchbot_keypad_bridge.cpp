@@ -292,12 +292,15 @@ void SwitchbotKeypadBridge::loop() {
   for (const auto &ev : pending) {
     if (ev.type == QueuedEvent::CONNECT) {
       ESP_LOGI(TAG, "Keypad connected");
-      this->session_.reset();
+      // Preserve the negotiated IV across BLE reconnects (some keypads continue
+      // the same logical session); only the one-shot Fast Unlock overlap is
+      // revoked. A full reset() happens on key change / pairing reset.
+      this->session_.reset_transport();
       if (this->connected_sensor_ != nullptr) this->connected_sensor_->publish_state(true);
       this->publish_last_seen_();  // a connection is proof of life
     } else if (ev.type == QueuedEvent::DISCONNECT) {
       ESP_LOGI(TAG, "Keypad disconnected, restarting advertising");
-      this->session_.reset();
+      this->session_.reset_transport();
       NimBLEDevice::startAdvertising();
       if (this->connected_sensor_ != nullptr) this->connected_sensor_->publish_state(false);
     } else if (ev.type == QueuedEvent::RX) {
