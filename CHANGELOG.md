@@ -9,6 +9,8 @@ It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-21
+
 ### Changed
 
 - **Disable the ESP32 brownout detector in the WT32-ETH01 configs**
@@ -116,6 +118,7 @@ project it was forked from.
   advertising for the attempt, retry, log the NimBLE `rc`, close the link
   cleanly) so an idle keypad is reachable.
 
-[Unreleased]: https://github.com/cyberapp-l/switchbot-keypad-bridge/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/cyberapp-l/switchbot-keypad-bridge/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/cyberapp-l/switchbot-keypad-bridge/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/cyberapp-l/switchbot-keypad-bridge/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/cyberapp-l/switchbot-keypad-bridge/releases/tag/v1.0.0
