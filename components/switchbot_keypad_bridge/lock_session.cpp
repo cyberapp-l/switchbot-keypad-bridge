@@ -4,6 +4,12 @@
 
 #include <esp_random.h>
 
+// Recent ESPHome moved format_hex_pretty() from core/helpers.h to a new
+// core/alloc_helpers.h; include it when present so the symbol resolves on
+// both old and new ESPHome without breaking either.
+#if __has_include("esphome/core/alloc_helpers.h")
+#include "esphome/core/alloc_helpers.h"
+#endif
 #include "esphome/core/helpers.h"
 #include "esphome/core/log.h"
 #include "aes_ctr.h"

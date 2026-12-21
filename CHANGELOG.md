@@ -17,6 +17,25 @@ It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
   the OTA back and a new build never sticks. A solid supply + short thick cable
   is the real fix; this lets it boot through the dip in the meantime.
 
+### Fixed
+
+- **Builds on ESPHome 2026.12 / ESP-IDF 6 (keeping IDF 5 working)** — ESP-IDF 6
+  dropped the bundled `json` (cJSON) builtin, so pull the managed
+  `espressif/cjson` component on IDF ≥ 6 and keep the builtin on IDF 5. On
+  IDF ≥ 6.1, force-include `stdint.h` for NimBLE only (new
+  `switchbot_nimble_compat` component) so its headers compile without changing
+  ESPHome's libc detection. Ported from upstream #62 (the AES-GCM half does not
+  apply — this fork is AES-CTR only).
+- **Keypad battery now refreshes while the keypad stays connected** — the
+  battery advert scan no longer defers while a keypad holds its GATT link to the
+  bridge. The Keypad Vision keeps that connection open permanently, so the old
+  gate meant the battery sensor reported once right after pairing and then stayed
+  unknown across reboots. NimBLE scans as a central with the peripheral link up.
+  Ported from upstream #46.
+- **`format_hex_pretty()` resolves on newer ESPHome** — include
+  `esphome/core/alloc_helpers.h` when present, since recent ESPHome moved the
+  symbol there from `core/helpers.h`. Ported from upstream #51.
+
 ## [1.1.0] - 2026-10-05
 
 ### Added

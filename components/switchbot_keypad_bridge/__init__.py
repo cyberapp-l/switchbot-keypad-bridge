@@ -28,6 +28,7 @@ from esphome.components import binary_sensor, button, event, sensor, text_sensor
 from esphome.components.esp32 import (
     add_idf_component,
     add_idf_sdkconfig_option,
+    idf_version,
     include_builtin_idf_component,
 )
 from esphome.const import (
@@ -573,6 +574,15 @@ async def to_code(config):
         repo="https://github.com/h2zero/esp-nimble-cpp.git",
         ref="2.5.0",
     )
+    if idf_version() >= cv.Version(6, 1, 0):
+        # ESP-IDF 6.1+: NimBLEUtils.h / NimBLEEddystoneTLM.h use uint*_t
+        # without including <stdint.h>. Force-include it, but only for
+        # NimBLE's own build — a global forced include changes ESPHome's
+        # libc detection. See switchbot_nimble_compat/CMakeLists.txt.
+        add_idf_component(
+            name="switchbot_nimble_compat",
+            path=Path(__file__).with_name("switchbot_nimble_compat").as_posix(),
+        )
 
     # Switch the BT stack from Bluedroid to NimBLE.
     add_idf_sdkconfig_option("CONFIG_BT_ENABLED", True)
@@ -599,5 +609,10 @@ async def to_code(config):
     # "esp_http_server.h: No such file or directory"):
     #   json            — cloud_client.cpp + the *_json_ builders (cJSON)
     #   esp_http_server — the pairing/config web console (pairing_ui.*)
-    include_builtin_idf_component("json")
+    # ESP-IDF 6 dropped the bundled cJSON ("json") builtin; pull the managed
+    # espressif/cjson component there and keep the builtin on IDF 5.
+    if idf_version() >= cv.Version(6, 0, 0):
+        add_idf_component(name="espressif/cjson", ref="1.7.19")
+    else:
+        include_builtin_idf_component("json")
     include_builtin_idf_component("esp_http_server")

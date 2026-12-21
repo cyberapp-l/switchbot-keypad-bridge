@@ -1117,11 +1117,13 @@ void SwitchbotKeypadBridge::maybe_start_battery_scan_() {
   }
 
   // The scan singleton is shared with the pairing flows (which run blocking
-  // scans), and the keypad does not advertise while it holds a connection to
-  // us — defer rather than fight either. The server now runs permanently, so
-  // gate on an *active* pairing scan rather than merely "server up".
+  // scans) — defer rather than fight those. A live keypad connection does NOT
+  // block the scan: the Keypad Vision keeps its link to us open permanently
+  // and keeps advertising while connected, and NimBLE can scan as a central
+  // with a peripheral link up. Gating on "keypad connected" (as we used to)
+  // meant the battery sensor never refreshed after the first connect and
+  // stayed unknown across reboots.
   if (!this->keypad_paired_ || this->pairing_ui_.is_ble_scan_busy() ||
-      (this->server_ != nullptr && this->server_->getConnectedCount() > 0) ||
       NimBLEDevice::getScan()->isScanning()) {
     this->next_battery_scan_at_ = now + BATTERY_SCAN_RETRY_MS;
     return;
